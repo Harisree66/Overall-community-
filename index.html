@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community360 | Community Management</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f2f0f7;
+      color: #29283a;
+      line-height: 1.6;
+    }
+
+    header {
+      width: 100%;
+      padding: 17px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border-bottom: 1px solid #e8e5ef;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      color: #6553a3;
+    }
+
+    .logo span {
+      color: #299c91;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #55536a;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #6553a3;
+    }
+
+    .login-btn {
+      background: #6553a3;
+      color: white;
+      padding: 10px 21px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero {
+      min-height: 390px;
+      padding: 65px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+      background: linear-gradient(120deg, #e9e5f4, #e2f1ee);
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #ffffff;
+      color: #6553a3;
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 17px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: #302b49;
+    }
+
+    .hero h1 span {
+      color: #6553a3;
+    }
+
+    .hero p {
+      color: #626176;
+      font-size: 15px;
+      max-width: 500px;
+      margin-bottom: 25px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: #6553a3;
+      color: white;
+      padding: 12px 23px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero-btn:hover,
+    .login-btn:hover {
+      background: #504080;
+    }
+
+    .hero-visual {
+      width: 290px;
+      min-width: 230px;
+      height: 220px;
+      border-radius: 25px;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      box-shadow: 0 12px 35px rgba(70, 60, 100, 0.08);
+    }
+
+    .hero-visual .symbol {
+      font-size: 65px;
+      margin-bottom: 8px;
+    }
+
+    .hero-visual h3 {
+      color: #6553a3;
+      font-size: 19px;
+    }
+
+    .hero-visual p {
+      font-size: 12px;
+      margin: 5px 0 0;
+    }
+
+    .features {
+      padding: 43px 7% 50px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .section-heading h2 {
+      font-size: 27px;
+      color: #302b49;
+      margin-bottom: 5px;
+    }
+
+    .section-heading p {
+      font-size: 14px;
+      color: #777487;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      padding: 21px;
+      border-radius: 13px;
+      border: 1px solid #e9e6f0;
+      transition: 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(70, 60, 100, 0.08);
+    }
+
+    .feature-icon {
+      width: 43px;
+      height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 11px;
+      background: #eeeaf8;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: #38344e;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      color: #777487;
+    }
+
+    .bottom-section {
+      margin: 0 7% 40px;
+      background: #e7e3f2;
+      padding: 23px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .bottom-section h2 {
+      font-size: 20px;
+      color: #423765;
+      margin-bottom: 5px;
+    }
+
+    .bottom-section p {
+      font-size: 13px;
+      color: #666078;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #e8e5ef;
+      text-align: center;
+      padding: 15px;
+      color: #777487;
+      font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 5%;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      nav a:not(.login-btn) {
+        display: none;
+      }
+
+      .hero {
+        padding: 45px 6%;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-visual {
+        width: 100%;
+        height: 150px;
+      }
+
+      .hero-visual .symbol {
+        font-size: 42px;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features {
+        padding: 35px 5%;
+      }
+
+      .bottom-section {
+        margin: 0 5% 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .section-heading h2 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Community<span>360</span></div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="login.html" class="login-btn">Login</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="tag">ONE PLATFORM. EVERY COMMUNITY NEED.</div>
+
+      <h1>
+        Better Living,<br>
+        <span>Smarter Communities.</span>
+      </h1>
+
+      <p>
+        Manage your community with ease. From resident services
+        and visitor management to maintenance and payments,
+        everything comes together in one place.
+      </p>
+
+   <a href="login.html" class="hero-btn">Get Started</a>
+    </div>
+
+    <div class="hero-visual">
+      <div class="symbol">🏡</div>
+      <h3>Welcome Home</h3>
+      <p>Making community living simpler</p>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+
+    <div class="section-heading">
+      <h2>Everything in One Place</h2>
+      <p>Simple tools for managing everyday community activities.</p>
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">🏠</div>
+        <h3>Resident Management</h3>
+        <p>Manage resident details, flats, tenants and family information.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔧</div>
+        <h3>Maintenance Requests</h3>
+        <p>Report issues, assign staff and track repair progress.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🚪</div>
+        <h3>Visitor Management</h3>
+        <p>Record visitor entries, approvals and exit details.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3>Billing & Payments</h3>
+        <p>Manage maintenance charges, bills and payment records.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📢</div>
+        <h3>Announcements</h3>
+        <p>Share important updates and emergency notifications.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📅</div>
+        <h3>Amenity Booking</h3>
+        <p>Book shared spaces and community facilities easily.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="bottom-section" id="about">
+    <h2>One Community. One Connected Platform.</h2>
+    <p>Bringing residents, managers and staff together through Community360.</p>
+  </section>
+
+  <footer>
+    © 2026 Community360. All rights reserved.
+  </footer>
+
+</body>
+</html>

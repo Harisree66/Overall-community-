@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community360 | Login</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      background: #f3f6fb;
+      color: #263247;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      border: 1px solid #e5ebf3;
+      border-radius: 18px;
+      padding: 35px;
+      box-shadow: 0 15px 45px #26324712;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 700;
+      color: #6554b5;
+      margin-bottom: 30px;
+    }
+
+    .logo span {
+      color: #35334c;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 8px;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: #89869b;
+      margin: 0 0 28px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5f5c74;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dedce9;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #6f96c8;
+      box-shadow: 0 0 0 3px #6f96c81f;
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      padding: 13px;
+      background: #416fae;
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #315b9a;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .message {
+      font-size: 12px;
+      margin: 0 0 14px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .error {
+      color: #bd4545;
+    }
+
+    .success {
+      color: #21834b;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #89869b;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-card">
+
+    <div class="logo">Community<span>360</span></div>
+
+    <h1>Welcome back</h1>
+
+    <p class="sub">
+      Sign in to manage your community.
+    </p>
+
+    <form id="loginForm">
+
+      <label for="email">Email address</label>
+
+      <input
+        id="email"
+        type="email"
+        placeholder="you@example.com"
+        required
+      >
+
+      <label for="password">Password</label>
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Enter your password"
+        required
+      >
+
+      <p class="message error" id="errorMessage"></p>
+
+      <p class="message success" id="successMessage"></p>
+
+      <button type="submit" id="loginButton">
+        Sign in
+      </button>
+
+    </form>
+
+    <p class="hint">
+      Sign in using your registered Community360 account.
+      Your dashboard will open automatically according to your assigned role.
+    </p>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const errorMessage = document.getElementById("errorMessage");
+    const successMessage = document.getElementById("successMessage");
+    const loginButton = document.getElementById("loginButton");
+
+    form.addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+
+      errorMessage.style.display = "none";
+      successMessage.style.display = "none";
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      loginButton.disabled = true;
+      loginButton.textContent = "Signing in...";
+
+      try {
+
+        // Authenticate user with Supabase
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
+
+        if (error) {
+          throw error;
+        }
+
+        const user = data.user;
+
+        // Fetch the user's assigned role
+        const { data: profile, error: profileError } =
+          await supabaseClient
+            .from("profiles")
+            .select("full_name, role")
+            .eq("id", user.id)
+            .single();
+
+        if (profileError) {
+          throw profileError;
+        }
+
+        // Redirect according to the database role
+        const role = profile.role;
+
+        const dashboards = {
+          Manager: "admin.html",
+          Resident: "resident.html",
+          Staff: "staff.html"
+        };
+
+        if (!dashboards[role]) {
+          throw new Error("Your account has an invalid role. Contact the administrator.");
+        }
+
+        localStorage.setItem("community360_current_email", user.email);
+        localStorage.setItem("community360_current_role", role);
+
+        successMessage.textContent = "Login successful! Redirecting...";
+        successMessage.style.display = "block";
+
+        window.location.href = dashboards[role];
+
+      } catch (error) {
+
+        errorMessage.textContent = error.message;
+        errorMessage.style.display = "block";
+
+        // Sign out if authentication succeeded but profile lookup failed
+        await supabaseClient.auth.signOut();
+
+        loginButton.disabled = false;
+        loginButton.textContent = "Sign in";
+
+      }
+
+    });
+  </script>
+
+</body>
+</html>
